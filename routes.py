@@ -1,8 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify
-from models import db, Task
+from database import db
+from models import Task
 
-# A Blueprint is a way to group related routes in their own file,
-# then "plug them in" to the main app later.
 main = Blueprint('main', __name__)
 
 

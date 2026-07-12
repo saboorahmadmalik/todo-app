@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My To-Do List{% endblock %}
+
+{% block content %}
+    <header class="app-header">
+        <h1>My To-Do List</h1>
+        <p class="task-count">
+            <span id="pending-count">{{ tasks|rejectattr('completed')|list|length }}</span> pending
+        </p>
+    </header>
+
+    <form class="add-form" action="{{ url_for('main.add_task') }}" method="POST">
+        <input
+            type="text"
+            name="title"
+            placeholder="What needs doing?"
+            autocomplete="off"
+            required
+        >
+        <button type="submit">Add</button>
+    </form>
+
+    <ul class="task-list" id="task-list">
+        {% for task in tasks %}
+        <li class="task-item {{ 'completed' if task.completed else '' }}" data-id="{{ task.id }}">
+            <form class="toggle-form" action="{{ url_for('main.toggle_task', task_id=task.id) }}" method="POST">
+                <button type="submit" class="check-btn" aria-label="Toggle complete">
+                    <span class="check-circle"></span>
+                </button>
+            </form>
+
+            <span class="task-title view-mode">{{ task.title }}</span>
+
+            <form class="edit-form" action="{{ url_for('main.edit_task', task_id=task.id) }}" method="POST" style="display:none;">
+                <input type="text" name="title" value="{{ task.title }}" required>
+                <button type="submit">Save</button>
+            </form>
+
+            <div class="task-actions">
+                <button type="button" class="edit-btn" aria-label="Edit task">Edit</button>
+                <form action="{{ url_for('main.delete_task', task_id=task.id) }}" method="POST">
+                    <button type="submit" class="delete-btn" aria-label="Delete task">Delete</button>
+                </form>
+            </div>
+        </li>
+        {% else %}
+        <li class="empty-state">Nothing here yet — add your first task above ✨</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

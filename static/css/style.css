@@ -1,0 +1,242 @@
+:root {
+    --bg: hsla(225, 16%, 15%, 0.767);
+    --card-bg: #fdfdff;
+    --text: #1f2333;
+    --muted: #8a8fa3;
+    --accent: #5b5ff5;
+    --accent-light: #eceafd;
+    --danger: #ef5a6f;
+    --border: #ececf2;
+    --radius: 14px;
+    --task-hover: #b5b2de;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(20, 20, 50, 0.08);
+    animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.task-count {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.add-form button,
+.edit-form button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: rgb(23, 21, 21);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.add-form button:hover,
+.edit-form button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    animation: slideIn 0.35s ease both;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.task-item:hover {
+    background: var(--task-hover);
+    box-shadow: 0 4px 14px rgba(91, 95, 245, 0.1);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.check-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.check-circle {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.task-item.completed .check-circle {
+    background: var(--accent);
+    transform: scale(1.05);
+}
+
+.task-item.completed .check-circle::after {
+    content: '✓';
+    display: block;
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    line-height: 19px;
+}
+
+.task-title {
+    flex: 1;
+    font-size: 0.98rem;
+    word-break: break-word;
+    transition: color 0.2s ease;
+}
+
+.task-item.completed .task-title {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.edit-form {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+}
+
+.edit-form input {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.edit-form button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.task-item:hover .task-actions {
+    opacity: 1;
+}
+
+.edit-btn,
+.delete-btn {
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.edit-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px 0;
+    font-size: 0.95rem;
+}
+
+.task-item.removing {
+    animation: fadeOut 0.25s ease forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateX(12px); }
+}
